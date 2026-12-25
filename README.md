@@ -7,8 +7,10 @@
 3. 点击「加载已解压的扩展程序」，选择 `ChatGPT-Notes-v3` 文件夹，刷新 [ChatGPT](https://chatgpt.com/)。
 
 ## 效果截图
-[![效果展示](https://raw.githubusercontent.com/Andreawwwbnu/shiju-notes/62d77f414b3116b362b65a5fb2ef6f9ea1715c78/examples/notebook.png)](./examples/对话笔记1.png)
-[![效果展示](https://raw.githubusercontent.com/Andreawwwbnu/shiju-notes/62d77f414b3116b362b65a5fb2ef6f9ea1715c78/examples/notebook.png)](./examples/对话笔记2.png)
+
+[![效果展示](https://raw.githubusercontent.com/Andreawwwbnu/shiju-notes/62d77f414b3116b362b65a5fb2ef6f9ea1715c78/examples/对话笔记1.png)](./examples/对话笔记1.png)
+
+[![效果展示](https://raw.githubusercontent.com/Andreawwwbnu/shiju-notes/62d77f414b3116b362b65a5fb2ef6f9ea1715c78/examples/对话笔记2.png)](./examples/对话笔记2.png)
 
 [![制成图片](https://raw.githubusercontent.com/Andreawwwbnu/shiju-notes/62d77f414b3116b362b65a5fb2ef6f9ea1715c78/examples/studio.jpg)](./examples/studio.jpg)
 
