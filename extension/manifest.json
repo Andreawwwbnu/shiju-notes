@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "拾句 · ChatGPT 对话笔记",
+  "version": "3.0.0",
+  "description": "高亮 ChatGPT 对话，在思考笔记本重读、续写，把摘录制成图片和书签。数据保存在本机。",
+  "background": { "service_worker": "bridge.js" },
+  "minimum_chrome_version": "111",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "拾句 · 对话笔记",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png" }
+  },
+  "content_scripts": [{
+    "matches": ["https://chatgpt.com/*"],
+    "run_at": "document_idle",
+    "css": ["highlights.css"],
+    "js": ["anchor.js", "notebook.js", "view.js", "content.js"]
+  }]
+}

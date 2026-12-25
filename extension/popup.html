@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾句 · 对话笔记</title>
+<style>
+  * { box-sizing: border-box; }
+  body { color-scheme: light dark; margin: 0; width: 300px; padding: 22px; color: #212b27; background: #fff; font: 14px/1.7 -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  header { display:flex; align-items:center; gap:10px; }
+  img { display:block; }
+  strong { font-size: 18px; letter-spacing:1px; }
+  small { color: #63736c; font-size: 12px; }
+  p { margin: 16px 0 18px; }
+  mark { background: #ffdf7599; color: inherit; padding: 1px 2px; }
+  button { font:inherit; font-weight: 550; border:0; border-radius:11px; color:#fff; background:#11634f; cursor:pointer; width:100%; padding:9px; }
+  button:hover { background: #0e503e; }
+  button:disabled { opacity: .6; }
+  #counts { display:block; margin-top:11px; text-align:center; }
+  #journal { margin-top:9px; background:#e5efe9; color:#185f4c; }
+  #journal:hover { background:#d6e8de; }
+  @media (prefers-color-scheme:dark) { body { background:#272b2a; color:#f2f4f3; } small { color:#b7bfbb; } mark { background:#84691f; } }
+</style>
+<script defer src="popup.js"></script>
+</head>
+<body>
+<header><img alt="" src="icons/48.png" width="34" height="34"><strong>拾句</strong><small>对话笔记</small></header>
+<p id="help">在对话中<mark>选中一句话</mark>，点颜色就能高亮。再点高亮处，可以补写想法。</p>
+<button type="button" id="open" disabled>打开笔记</button>
+<button type="button" id="journal">思考笔记本　↗</button>
+<small id="counts">标注仅保存在当前浏览器</small>
+</body>
+</html>

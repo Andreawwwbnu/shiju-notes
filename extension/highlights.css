@@ -1,0 +1,12 @@
+/* Custom Highlight API paints text without inserting nodes into React's tree. */
+::highlight(shiju-gold) { background-color: rgba(255, 211, 67, .52); }
+::highlight(shiju-leaf) { background-color: rgba(74, 207, 163, .37); }
+::highlight(shiju-lake) { background-color: rgba(103, 176, 255, .37); }
+::highlight(shiju-rose) { background-color: rgba(255, 131, 167, .36); }
+::highlight(shiju-note) { text-decoration: underline solid rgba(80, 106, 101, .68) 1px; }
+::highlight(shiju-focus) { background-color: rgba(248, 171, 31, .42); }
+:root:is(.dark, [data-theme="dark"]) ::highlight(shiju-gold) { background-color: rgba(255, 200, 38, .36); }
+:root:is(.dark, [data-theme="dark"]) ::highlight(shiju-leaf) { background-color: rgba(68, 229, 175, .30); }
+:root:is(.dark, [data-theme="dark"]) ::highlight(shiju-lake) { background-color: rgba(88, 179, 255, .37); }
+:root:is(.dark, [data-theme="dark"]) ::highlight(shiju-rose) { background-color: rgba(255, 123, 157, .35); }
+:root:is(.dark, [data-theme="dark"]) ::highlight(shiju-note) { text-decoration: underline solid rgba(245, 245, 234, .70) 1px; }

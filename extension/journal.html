@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>拾句 · 思考笔记本</title>
+<link rel="icon" href="icons/48.png">
+<link rel="stylesheet" href="journal.css">
+</head>
+<body>
+<header class="mast">
+  <div class="brand"><img width="33" height="33" src="icons/48.png" alt=""><strong>拾句</strong><span>思考笔记本</span></div>
+  <span id="demo" hidden>离线试用 · 刷新重置</span>
+  <div class="stretch"></div>
+  <button id="random" title="随机重读另一则笔记"><i data-i="shuffle"></i><span>随手翻</span></button>
+  <button id="new" class="solid"><i data-i="plus"></i><span>写随笔</span></button>
+  <button id="tools" title="导出与备份" aria-label="导出与备份" aria-expanded="false"><i data-i="more"></i></button>
+  <div id="menu" hidden>
+    <button id="sheetOpen"><i data-i="book"></i>书签拼版 · A4</button>
+    <button id="outMarkdown"><i data-i="out"></i>导出当前列表为 Markdown</button>
+    <button id="outJSON"><i data-i="archive"></i>备份全部笔记</button>
+    <button id="inJSON"><i data-i="in"></i>导入拾句备份</button>
+    <input hidden type="file" id="upload" accept=".json,application/json">
+    <p>笔记保存在当前浏览器，卸载前请备份。</p>
+  </div>
+</header>
+<div id="app">
+  <aside id="shelf">
+    <div class="find"><i data-i="search"></i><input id="query" type="search" aria-label="搜索摘录、重读记录和标签" placeholder="搜索摘录、想法、标签" autocomplete="off" spellcheck="false"></div>
+    <nav id="filter" aria-label="筛选笔记">
+      <button data-mode="all" aria-pressed="true">全部</button>
+      <button data-mode="favorite" aria-pressed="false">收藏</button>
+      <button data-mode="mine" aria-pressed="false">随笔</button>
+      <label class="pick"><i data-i="tag"></i><select aria-label="按主题筛选" id="subject"><option value="">主题</option></select></label>
+    </nav>
+    <div class="slim"><span id="total"></span><label><select id="order" aria-label="排序"><option value="new">最近摘录</option><option value="active">最近更新</option><option value="old">最早摘录</option></select></label></div>
+    <div id="entries"></div>
+  </aside>
+  <main id="reader">
+    <div class="reader-nav">
+      <button class="small" id="reveal" title="显示或收起目录" aria-label="显示或收起目录"><i data-i="panel"></i></button>
+      <div class="stretch"></div>
+      <div class="arrows"><button id="prev" title="上一则" aria-label="上一则"><i data-i="left"></i></button><span id="position"></span><button id="next" title="下一则" aria-label="下一则"><i data-i="right"></i></button></div>
+    </div>
+    <div id="empty" hidden>
+      <div class="emblem"><i data-i="book"></i></div>
+      <h1>等一句想留下的话</h1>
+      <p>在 ChatGPT 网页里划选文字并高亮，或在这里写下第一则随笔。</p>
+      <button class="solid" id="start">写随笔</button>
+    </div>
+    <article id="page" hidden>
+      <div class="heading">
+        <div class="stamp"><span id="date"></span><span id="author"></span></div>
+        <div class="stretch"></div>
+        <button id="star" aria-label="收藏" title="收藏" aria-pressed="false"><i data-i="star"></i></button>
+        <button id="picture" class="tint"><i data-i="art"></i>制成图片</button>
+      </div>
+      <div id="mark" aria-hidden="true">“</div>
+      <h1 id="personal-title" hidden></h1>
+      <blockquote id="text"></blockquote>
+      <div class="origin"><button id="origin" title="回到 ChatGPT 原文"><span></span><i data-i="upRight"></i></button></div>
+      <div id="initial" hidden></div>
+      <div id="labels"></div>
+      <section class="notes">
+        <div class="row">
+          <h2>此刻的想法</h2><span class="stretch"></span>
+          <button class="subtle" id="hint" title="换一个问题"><i data-i="refresh"></i>换个问题</button>
+        </div>
+        <div class="pad">
+          <textarea id="thought" maxlength="20000" rows="3" spellcheck="false" aria-label="写下新的重读记录"></textarea>
+          <div class="row"><span id="draft" class="stretch"></span><button id="saveThought" class="solid" disabled>记下来</button></div>
+        </div>
+        <div id="timeline"></div>
+      </section>
+      <section id="related" hidden><h2>同一主题</h2><div></div></section>
+      <footer id="foot">
+        <button id="edit" class="subtle"><i data-i="write"></i><span>编辑批注</span></button>
+        <button id="copy" class="subtle"><i data-i="copy"></i>复制原文</button>
+        <span class="stretch"></span>
+        <button id="delete" class="subtle" aria-label="删除笔记" title="删除笔记"><i data-i="trash"></i></button>
+      </footer>
+    </article>
+  </main>
+</div>
+<dialog id="entryDialog" aria-labelledby="dialogTitle">
+  <form id="entryForm">
+    <div class="row"><h2 id="dialogTitle" class="stretch"></h2><button type="button" id="stopEdit" aria-label="关闭"><i data-i="x"></i></button></div>
+    <label id="titleRow">标题<input maxlength="90" type="text" id="entryTitle" placeholder="可选"></label>
+    <label id="bodyRow"><span></span><textarea id="entryBody" rows="6" maxlength="20000" placeholder="写下你想记住的话…" spellcheck="false"></textarea></label>
+    <label id="tagRow">主题标签<input maxlength="660" type="text" id="entryTags" placeholder="用逗号隔开，例如 电影，选择，自由" autocomplete="off"></label>
+    <div id="suggest"></div>
+    <div class="row"><span class="stretch"></span><button type="button" id="cancelEdit">取消</button><button type="submit" class="solid" id="submitEdit">保存</button></div>
+    <div id="editError" role="status"></div>
+  </form>
+</dialog>
+<dialog id="studio" aria-labelledby="studioTitle">
+  <div class="studioBody">
+    <section class="stage">
+      <div class="stageHeader">
+        <span id="artName"></span><span id="dims"></span><span class="stretch"></span>
+        <button id="expand" title="查看大图">展开预览</button><button id="print" title="打印当前页"><i data-i="print"></i>打印</button>
+      </div>
+      <div class="onDesk"><canvas id="preview" aria-label="图片预览"></canvas><div id="roll" class="roll" hidden></div></div>
+      <div class="pager"><button id="backPage" aria-label="上一张"><i data-i="left"></i></button><span id="pageIndex"></span><button id="forwardPage" aria-label="下一张"><i data-i="right"></i></button></div>
+    </section>
+    <section class="controls">
+      <div class="controlTitle row"><h2 id="studioTitle" class="stretch">制作图片</h2><nav id="subnav" aria-label="制作图片"><button data-pane="stock" aria-pressed="true">笺纸</button><button data-pane="words">文字</button><button data-pane="face">字体</button></nav><button id="exit" aria-label="关闭制图"><i data-i="x"></i></button></div>
+      <div class="settings" data-show="stock">
+        <section id="stock">
+          <div class="option paperChoice"><div class="row"><h3>笺纸</h3><span class="stretch"></span><small id="pair"></small></div><div id="skins"></div></div>
+          <label id="sealControl" hidden><span id="sealLabel">闲章</span><input id="imprint" type="text" maxlength="2" placeholder="拾句" autocomplete="off"><small>可换成自己的名字或喜欢的两个字</small></label>
+          <div class="option sizing"><div class="row"><h3 class="stretch">尺寸</h3>
+            <select id="screen" aria-label="手机长幅的高度" hidden><option value="flow">随文延展 · 固定宽度</option><option value="full">固定　9∶19.5</option><option value="story">固定　9∶16</option></select></div>
+            <div id="formats"></div>
+          </div>
+        </section>
+        <section id="words">
+          <div class="option words"><div class="row"><h3 class="stretch">文字</h3><select id="piece" aria-label="选择文字来源"></select></div>
+            <textarea id="excerpt" maxlength="50000" rows="3" spellcheck="false" aria-label="制图文字"></textarea>
+            <div class="micro">调整断句或删改文字，只影响这张图片。</div>
+          </div>
+          <div class="checks row"><label><input id="withDate" type="checkbox" checked> 日期</label><label id="sourceControl"><input id="withSource" type="checkbox"> 对话标题</label>
+            <input id="byline" type="text" maxlength="24" placeholder="落款（可选）" aria-label="落款" autocomplete="off">
+          </div>
+        </section>
+        <section id="face">
+          <div class="fontGrid">
+            <label>中文<select id="font" aria-label="中文字体"></select></label>
+            <label>英文<select id="latin" aria-label="英文字体"></select></label>
+          </div>
+          <div class="row typeRow">
+            <select id="align" aria-label="对齐方式"><option value="auto">默认对齐</option><option value="left">左对齐</option><option value="center">居中</option></select>
+            <select id="direction" aria-label="书签方向" hidden><option value="auto">自动排版</option><option value="vertical">竖排</option><option value="horizontal">横排</option></select>
+            <div class="scale"><span>小</span><input id="size" type="range" min="70" max="135" value="100" step="5" aria-label="字号"><span>大</span></div>
+          </div>
+          <input id="localFace" type="file" accept=".ttf,.otf,.woff,.woff2" hidden>
+          <div class="micro" id="faceTip" hidden>自选字体只在本页使用，关闭标签页后释放。</div>
+        </section>
+      </div>
+
+      <div class="saveArea">
+        <p id="status" role="status"></p>
+        <div class="row"><button id="copyImage"><i data-i="copy"></i>复制图片</button><button id="output" class="solid"><i data-i="out"></i><span>保存 PNG</span></button></div>
+        <button hidden id="allPages">全部保存为 ZIP</button>
+      </div>
+    </section>
+  </div>
+</dialog>
+<dialog id="loupe" aria-labelledby="zoomTitle">
+  <div class="row"><span class="stretch" id="zoomTitle"></span>
+    <button id="zoomPrev" aria-label="放大图上一张"><i data-i="left"></i></button>
+    <button id="zoomNext" aria-label="放大图下一张"><i data-i="right"></i></button>
+    <button id="zoomClose">收起</button>
+  </div>
+  <figure><img id="zoomImage" alt=""><div id="zoomRoll" class="roll" hidden></div></figure>
+  <div id="zoomTip"></div>
+</dialog>
+<dialog id="sheetDialog" aria-labelledby="sheetTitle">
+  <div class="studioBody">
+    <section class="stage">
+      <div class="stageHeader"><span class="proofName">书签印样</span><span class="stretch"></span><button id="cycle"><i data-i="refresh"></i>轮换样式</button></div>
+      <div class="onDesk"><canvas id="proof" width="1188" height="840" aria-label="整页书签预览"></canvas></div>
+      <div class="pager">A4 横向 · 每枚 50 × 125 mm</div>
+    </section>
+    <section class="controls">
+      <div class="controlTitle row"><h2 id="sheetTitle" class="stretch">挑几则做成书签</h2><button id="sheetExit" aria-label="关闭拼版"><i data-i="x"></i></button></div>
+      <div class="sheetIntro">按勾选顺序拼版，可为每一枚书签单独选纸。</div>
+      <div class="fontGrid">
+        <label>中文<select id="sheetFont" aria-label="拼版中文字体"></select></label>
+        <label>英文<select id="sheetLatin" aria-label="拼版英文字体"></select></label>
+      </div>
+      <div class="row tray"><span class="stretch" id="sheetCount"></span><button id="clearSheet">清空选择</button></div>
+      <div id="sheetList"></div>
+      <div class="saveArea"><label class="row"><input type="checkbox" id="sheetDate" checked>显示摘录日期</label>
+        <p id="sheetMsg" role="status"></p>
+        <button class="solid" id="saveSheet"><i data-i="out"></i>保存打印版 PDF</button>
+      </div>
+    </section>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<div id="printSheet" hidden></div>
+<script src="anchor.js"></script>
+<script src="notebook.js"></script>
+<script src="press.js"></script>
+<script src="studio.js"></script>
+<script src="sheets.js"></script>
+<script src="journal.js"></script>
+</body>
+</html>
